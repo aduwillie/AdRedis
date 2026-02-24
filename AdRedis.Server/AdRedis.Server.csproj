@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AdRedis.DataStructures\AdRedis.DataStructures.csproj" />
     <ProjectReference Include="..\AdRedis.Util\AdRedis.Util.csproj" />
   </ItemGroup>
 
