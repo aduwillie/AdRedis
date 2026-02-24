@@ -1,13 +1,17 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.3.11512.155
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdRedis.Server", "AdRedis.Server\AdRedis.Server.csproj", "{F0229536-F865-4E64-8550-EB6FEC2EA702}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdRedis.Client", "AdRedis.Client\AdRedis.Client.csproj", "{C4EA32D9-CD5F-41CE-83EF-BA2F75ED324C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdRedis.Util", "AdRedis.Util\AdRedis.Util.csproj", "{CDCF8AC0-C673-451D-B076-0293923475B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdRedis.DataStructures", "AdRedis.DataStructures\AdRedis.DataStructures.csproj", "{9905A2E9-9438-441F-BB9D-1C3EBB60E00F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdRedis.DataStructures.UnitTests", "AdRedis.DataStructures.UnitTests\AdRedis.DataStructures.UnitTests.csproj", "{131E7A9E-AA32-4773-A91C-70166CD0B446}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +31,14 @@ Global
 		{CDCF8AC0-C673-451D-B076-0293923475B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CDCF8AC0-C673-451D-B076-0293923475B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CDCF8AC0-C673-451D-B076-0293923475B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9905A2E9-9438-441F-BB9D-1C3EBB60E00F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9905A2E9-9438-441F-BB9D-1C3EBB60E00F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9905A2E9-9438-441F-BB9D-1C3EBB60E00F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9905A2E9-9438-441F-BB9D-1C3EBB60E00F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{131E7A9E-AA32-4773-A91C-70166CD0B446}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{131E7A9E-AA32-4773-A91C-70166CD0B446}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{131E7A9E-AA32-4773-A91C-70166CD0B446}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{131E7A9E-AA32-4773-A91C-70166CD0B446}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
