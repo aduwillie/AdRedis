@@ -111,7 +111,7 @@ internal class Parser
         _ => throw new Exception($"Unknown AST node type: {ast}")
       };
     }
-    catch (Exception ex)
+    catch (Exception)
     {
       return "-ERR Unknown command specified";
     }

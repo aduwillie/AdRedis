@@ -1,36 +1,56 @@
-﻿namespace AdRedis.DataStructures;
+﻿using AdRedis.DataStructures.Aof;
 
-internal class FixedSizeHashTable<T> where T : class, IIntrusiveHashNode<T>
+namespace AdRedis.DataStructures;
+
+internal class FixedSizeHashTable : IHashTable<IntrusiveNode> 
 {
-  private readonly T[] buckets;
+  private readonly IntrusiveNode[] buckets;
   private readonly int mask;
 
-  public FixedSizeHashTable(int capacityPowerOfTwo)
+  private const string AofFilePath = "data.aof";
+  private readonly IAofWriter aofWriter;
+  private readonly IAofReader aofReader;
+
+  public FixedSizeHashTable(int capacityPowerOfTwo, IAofWriter writer)
   {
     if (capacityPowerOfTwo <= 0 || (capacityPowerOfTwo & (capacityPowerOfTwo - 1)) != 0)
     {
       throw new ArgumentException("Capacity must be a power of two.", nameof(capacityPowerOfTwo));
     }
+    aofWriter = writer;
 
-    buckets = new T[capacityPowerOfTwo];
+    buckets = new IntrusiveNode[capacityPowerOfTwo];
     mask = capacityPowerOfTwo - 1;
+
+    var pathToAof = Path.Combine(
+      Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+      "AdRedis",
+      AofFilePath);
+    aofWriter = new AofWriter(pathToAof);
+    aofReader = new AofReader(pathToAof);
+  }
+
+  public void Initialize()
+  {
+    aofReader.ReplayInto(this);
   }
 
   private int IndexForHash(int hash) => hash & mask;
 
-  public void Insert(T node)
+  public void Insert(IntrusiveNode node)
   {
     int index = IndexForHash(node.Hash);
     node.Next = buckets[index];
     buckets[index] = node;
+    aofWriter.AppendSetCommand(node.Key, node.Value);
   }
 
-  public bool Remove(T node)
+  public bool Remove(IntrusiveNode node)
   {
     int index = IndexForHash(node.Hash);
     
-    T? current = buckets[index];
-    T? previous = null;
+    IntrusiveNode? current = buckets[index];
+    IntrusiveNode? previous = null;
 
     while (current != null)
     {
@@ -44,6 +64,8 @@ internal class FixedSizeHashTable<T> where T : class, IIntrusiveHashNode<T>
         {
           previous.Next = current.Next;
         }
+
+        aofWriter.AppendDelCommand(node.Key);
         return true;
       }
       previous = current;
@@ -52,10 +74,10 @@ internal class FixedSizeHashTable<T> where T : class, IIntrusiveHashNode<T>
     return false;
   }
 
-  public T? Find(int hash, Predicate<T> match)
+  public IntrusiveNode? Find(int hash, Predicate<IntrusiveNode> match)
   {
     int index = IndexForHash(hash);
-    T? current = buckets[index];
+    IntrusiveNode? current = buckets[index];
     while (current != null)
     {
       if (match(current))
@@ -65,5 +87,20 @@ internal class FixedSizeHashTable<T> where T : class, IIntrusiveHashNode<T>
       current = current.Next;
     }
     return null;
+  }
+
+  public IEnumerable<IntrusiveNode> EnumerateAll()
+  {
+    var idx = 0;
+    while (idx < buckets.Length)
+    {
+      var current = buckets[idx];
+      while (current != null)
+      {
+        yield return current;
+        current = current.Next;
+      }
+      idx++;
+    }
   }
 }

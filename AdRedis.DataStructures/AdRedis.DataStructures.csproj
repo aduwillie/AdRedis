@@ -8,8 +8,13 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="AdRedis.DataStructures.UnitTests" />
+    <InternalsVisibleTo Include="AdRedis.Persistence" />
     <InternalsVisibleTo Include="AdRedis.Server" />
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" Version="10.0.3" />
   </ItemGroup>
 
 </Project>
